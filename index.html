@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetitionPilot - Public Grievance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="container">
+      <h1>PetitionPilot</h1>
+      <p>Public Grievance Management Dashboard</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Petitions</h3>
+        <p id="total-petitions">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>High Priority</h3>
+        <p id="high-priority">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Repeat Complaints</h3>
+        <p id="repeat-complaints">0</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Submit a Petition</h2>
+      <p>Enter the citizen's complaint below for a preliminary classification.</p>
+
+      <form id="petitionForm">
+        <label for="petitionText">Petition Details</label>
+        <textarea
+          id="petitionText"
+          rows="6"
+          placeholder="Describe the complaint here..."
+          required
+        ></textarea>
+
+        <p id="error-message" class="error-message" role="alert"></p>
+
+        <button type="submit">Analyse Petition</button>
+      </form>
+    </section>
+
+    <section id="analysis-results" class="panel" hidden>
+      <h2>Analysis Results</h2>
+
+      <div class="result-item">
+        <strong>Suggested Department:</strong>
+        <span id="department-result"></span>
+      </div>
+
+      <div class="result-item">
+        <strong>Suggested Urgency:</strong>
+        <span id="urgency-result"></span>
+      </div>
+
+      <div class="result-item">
+        <strong>Reason:</strong>
+        <span id="reason-result"></span>
+      </div>
+
+      <div class="result-item">
+        <strong>Repeat Complaint:</strong>
+        <span id="repeat-result"></span>
+      </div>
+
+      <p class="notice">
+        These are preliminary keyword-based suggestions, not decisions.
+        A responsible official must review each petition. This tool does
+        not assess emergencies or replace emergency services.
+      </p>
+    </section>
+
+    <section id="petition-history" class="panel">
+      <h2>Petition History</h2>
+
+      <div class="filter-controls">
+        <input
+          type="search"
+          id="searchPetition"
+          placeholder="Search petitions..."
+          aria-label="Search petitions"
+        >
+
+        <select id="urgencyFilter" aria-label="Filter petitions">
+          <option value="All">All Petitions</option>
+          <option value="High">High Urgency</option>
+          <option value="Medium">Medium Urgency</option>
+          <option value="Low">Low Urgency</option>
+          <option value="Manual Review">Manual Review</option>
+        </select>
+
+        <button type="button" id="exportBtn" class="export-button">
+          Export Petitions CSV
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Petition ID</th>
+              <th>Petition</th>
+              <th>Department</th>
+              <th>Urgency</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+
+          <tbody id="petition-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>PetitionPilot &copy; 2026 | Preliminary Grievance Management Tool</p>
+  </footer>
+
+</body>
+</html>
